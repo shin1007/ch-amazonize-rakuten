@@ -145,6 +145,11 @@ async function init() {
       ...failing.map(([id, c]) => healthRow({ id, url: c.url, detail: c.detail, text: `失敗 ${c.fails}回 ${when(c.since)}〜` })),
       ...unseen.map(([id, e]) => healthRow({ id, url: e.url, detail: e.detail, text: `${e.unseen}回 ${when(e.at)}` }))
     );
+    // 失敗・未読があるときは、開いてすぐ見える位置（バッジの説明の下）へ上げて目立たせる
+    const issues = failing.length + unseen.length > 0;
+    const box = $('#health');
+    box.classList.toggle('has-issues', issues);
+    if (issues) $('.badge-help').after(box);
     $('#healthOkCount').textContent = `(${ok.length})`;
     $('#healthOkList').replaceChildren(...ok.map(([id, c]) => healthRow({ id, text: `OK ${when(c.okAt)}` })));
   }

@@ -235,5 +235,8 @@
   "楽天市場のかご・クーポン": "Keranjang & kupon Rakuten Ichiba",
   "楽天市場のキャンペーン": "Kampanye Rakuten Ichiba",
   "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Tindakan otomatis di Rakuten Ichiba (seperti mengambil kupon otomatis) belum diaktifkan.",
-  "表示の設定": "Pengaturan tampilan"
+  "表示の設定": "Pengaturan tampilan",
+  "アイコンの数字": "Angka di ikon",
+  "オレンジ: キャンペーン処理の残り件数": "Oranye: sisa kampanye yang diproses",
+  "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Merah: cek mandiri gagal dan kejadian belum dibaca (hanya versi dev)"
 }
