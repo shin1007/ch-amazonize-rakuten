@@ -235,5 +235,8 @@
   "楽天市場のかご・クーポン": "Rakuten Ichiba cart & coupons",
   "楽天市場のキャンペーン": "Rakuten Ichiba campaigns",
   "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Automatic actions on Rakuten Ichiba (such as getting coupons automatically) are not enabled yet.",
-  "表示の設定": "Display settings"
+  "表示の設定": "Display settings",
+  "アイコンの数字": "Icon badge number",
+  "オレンジ: キャンペーン処理の残り件数": "Orange: campaigns left to process",
+  "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Red: failed self-checks and unread events (dev build only)"
 }

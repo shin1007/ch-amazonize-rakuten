@@ -241,7 +241,10 @@
       "楽天市場のかご・クーポン": "Rakuten Ichiba cart & coupons",
       "楽天市場のキャンペーン": "Rakuten Ichiba campaigns",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Automatic actions on Rakuten Ichiba (such as getting coupons automatically) are not enabled yet.",
-      "表示の設定": "Display settings"
+      "表示の設定": "Display settings",
+      "アイコンの数字": "Icon badge number",
+      "オレンジ: キャンペーン処理の残り件数": "Orange: campaigns left to process",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Red: failed self-checks and unread events (dev build only)"
     },
     "id": {
       "楽天 ￥{p}{via}": "Rakuten ¥{p}{via}",
@@ -480,7 +483,10 @@
       "楽天市場のかご・クーポン": "Keranjang & kupon Rakuten Ichiba",
       "楽天市場のキャンペーン": "Kampanye Rakuten Ichiba",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Tindakan otomatis di Rakuten Ichiba (seperti mengambil kupon otomatis) belum diaktifkan.",
-      "表示の設定": "Pengaturan tampilan"
+      "表示の設定": "Pengaturan tampilan",
+      "アイコンの数字": "Angka di ikon",
+      "オレンジ: キャンペーン処理の残り件数": "Oranye: sisa kampanye yang diproses",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Merah: cek mandiri gagal dan kejadian belum dibaca (hanya versi dev)"
     },
     "ko": {
       "楽天 ￥{p}{via}": "라쿠텐 ¥{p}{via}",
@@ -719,7 +725,10 @@
       "楽天市場のかご・クーポン": "라쿠텐 이치바 장바구니·쿠폰",
       "楽天市場のキャンペーン": "라쿠텐 이치바 캠페인",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "라쿠텐 이치바에서 자동으로 하는 작업(쿠폰 자동 받기 등)이 아직 활성화되지 않았습니다.",
-      "表示の設定": "표시 설정"
+      "表示の設定": "표시 설정",
+      "アイコンの数字": "아이콘 숫자",
+      "オレンジ: キャンペーン処理の残り件数": "주황: 처리할 캠페인 남은 수",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "빨강: 자체 점검 실패·읽지 않은 이벤트 수 (개발 버전만)"
     },
     "vi": {
       "楽天 ￥{p}{via}": "Rakuten ¥{p}{via}",
@@ -958,7 +967,10 @@
       "楽天市場のかご・クーポン": "Giỏ hàng & phiếu giảm giá Rakuten Ichiba",
       "楽天市場のキャンペーン": "Chiến dịch Rakuten Ichiba",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Các thao tác tự động trên Rakuten Ichiba (như tự nhận phiếu giảm giá) chưa được bật.",
-      "表示の設定": "Cài đặt hiển thị"
+      "表示の設定": "Cài đặt hiển thị",
+      "アイコンの数字": "Số trên biểu tượng",
+      "オレンジ: キャンペーン処理の残り件数": "Cam: số chiến dịch còn lại cần xử lý",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Đỏ: số mục tự kiểm tra lỗi và sự kiện chưa đọc (chỉ bản dev)"
     },
     "zh_CN": {
       "楽天 ￥{p}{via}": "乐天 ¥{p}{via}",
@@ -1197,7 +1209,10 @@
       "楽天市場のかご・クーポン": "乐天市场的购物车·优惠券",
       "楽天市場のキャンペーン": "乐天市场的活动",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "在乐天市场自动执行的操作（如自动领取优惠券）尚未启用。",
-      "表示の設定": "显示设置"
+      "表示の設定": "显示设置",
+      "アイコンの数字": "图标上的数字",
+      "オレンジ: キャンペーン処理の残り件数": "橙色：待处理的活动剩余数量",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "红色：自检失败和未读事件的数量（仅开发版）"
     },
     "zh_TW": {
       "楽天 ￥{p}{via}": "樂天 ¥{p}{via}",
@@ -1436,7 +1451,10 @@
       "楽天市場のかご・クーポン": "樂天市場的購物車·優惠券",
       "楽天市場のキャンペーン": "樂天市場的活動",
       "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "在樂天市場自動執行的操作（如自動領取優惠券）尚未啟用。",
-      "表示の設定": "顯示設定"
+      "表示の設定": "顯示設定",
+      "アイコンの数字": "圖示上的數字",
+      "オレンジ: キャンペーン処理の残り件数": "橘色：待處理的活動剩餘數量",
+      "赤: セルフチェックの失敗・未読の数（開発版のみ）": "紅色：自我檢查失敗與未讀事件的數量（僅開發版）"
     }
   };
 })();

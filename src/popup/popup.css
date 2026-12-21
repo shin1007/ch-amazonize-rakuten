@@ -113,3 +113,11 @@ footer select { flex: 1; }
 /* ほかのサイトの価格。開いている商品ページのサイトごとに1行 */
 .sites { display: flex; flex-wrap: wrap; align-items: center; column-gap: 12px; }
 .sites > span { flex-basis: 100%; color: #565959; font-size: 12px; }
+/* アイコンのバッジの数字の説明 */
+.badge-help { display: flex; flex-direction: column; margin: 8px 0 0; font-size: 11px; color: #565959; line-height: 1.5; }
+.badge-help .b-orange::before, .badge-help .b-red::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 5px; border-radius: 50%; }
+.badge-help .b-orange::before { background: #f08804; }
+.badge-help .b-red::before { background: #d00; }
+/* 失敗・未読があるとき、サイト変化チェックを上に出して目立たせる */
+#health.has-issues { margin-top: 10px; padding: 6px 8px; background: #fff4f4; border: 1px solid #e8a5a5; border-radius: 6px; }
+#health.has-issues h2 { margin-top: 0; color: #b12704; }

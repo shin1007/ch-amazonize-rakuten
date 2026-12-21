@@ -235,5 +235,8 @@
   "楽天市場のかご・クーポン": "Giỏ hàng & phiếu giảm giá Rakuten Ichiba",
   "楽天市場のキャンペーン": "Chiến dịch Rakuten Ichiba",
   "楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。": "Các thao tác tự động trên Rakuten Ichiba (như tự nhận phiếu giảm giá) chưa được bật.",
-  "表示の設定": "Cài đặt hiển thị"
+  "表示の設定": "Cài đặt hiển thị",
+  "アイコンの数字": "Số trên biểu tượng",
+  "オレンジ: キャンペーン処理の残り件数": "Cam: số chiến dịch còn lại cần xử lý",
+  "赤: セルフチェックの失敗・未読の数（開発版のみ）": "Đỏ: số mục tự kiểm tra lỗi và sự kiện chưa đọc (chỉ bản dev)"
 }

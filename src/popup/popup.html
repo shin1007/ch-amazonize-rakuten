@@ -16,6 +16,13 @@
 
   <p id="consentNotice" class="consent" hidden>楽天市場で自動で行う操作（クーポンの自動獲得など）は、まだ有効になっていません。 <a href="../welcome/welcome.html" target="_blank">確認して有効にする</a></p>
 
+  <!-- アイコンのバッジの数字の意味。オレンジは service worker の setBadge、赤は updateHealthBadge -->
+  <p class="badge-help">
+    <span>アイコンの数字</span>
+    <span class="b-orange">オレンジ: キャンペーン処理の残り件数</span>
+    <span class="b-red">赤: セルフチェックの失敗・未読の数（開発版のみ）</span>
+  </p>
+
   <section>
     <h2>表示</h2>
     <label><input type="checkbox" data-key="simplifyItem"> 楽天の商品ページをAmazon風にする</label>
