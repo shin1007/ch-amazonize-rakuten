@@ -27,6 +27,9 @@
   const SEL = {
     // 実ページで確認したID。ハッシュ付きクラス名より安定している。
     buybox: ['#rakutenLimitedId_aroundCart'],
+    // 通常購入／定期購入の切り替えと、選んだ方の価格は、購入エリアの外（価格の表）に
+    // irc="ItemPriceNormalSubscription" として描かれる。移設しないと body 直下の一括非表示で消える。
+    priceBox: ['#rakutenLimitedId_cart'],
     nameArea: ['#item-name-area'],
     price: ['#itemPrice', '[class*="item-price--"]', '[class*="price--"]'],
     // 店舗のクーポンバナーは「販売説明文」(.sale_desc) の中にある。商品説明だけでは取りこぼす。
@@ -63,7 +66,7 @@
       maxPrice: priceInfo?.maxPrice ?? null,
       // フローティングクーポンの問い合わせに使う（定期購入の無い商品では定期購入専用クーポンを除く）
       // 楽天のバンドルと同じく、空のオブジェクトは「無い」とみなす
-      hasSubscription: Object.keys(sku.purchaseInfo?.purchaseBySellType?.subscriptionPurchase || {}).length > 0,
+      hasSubscription: AZR.coupons.hasSubscriptionPurchase(sku.purchaseInfo),
       images,
       video: videoFromAppData(sku),
       itemId: sku.itemId || null,
@@ -486,7 +489,7 @@
    */
   const BUYBOX_GRACE_MS = 3000;
 
-  async function mountBuybox(root, revert) {
+  async function mountBuybox(root, revert, hasSubscription) {
     let buyboxNode = pick(document, SEL.buybox);
     if (!buyboxNode) {
       await AZR.domReady;
@@ -501,6 +504,27 @@
     const slot = root.querySelector('.azr-buybox-slot');
     slot.replaceChildren(buyboxNode);
     document.documentElement.dataset.azrBuybox = 'mounted'; // 検証用の目印
+    if (hasSubscription) mountSubscription(root, slot);
+  }
+
+  /**
+   * 定期購入のある商品では、価格の表（#rakutenLimitedId_cart）も購入エリアの上へ移設する。
+   * 通常購入／定期購入の切り替え・周期・割引・選んだ方の価格は楽天のバンドルがここに描き、
+   * 選択に応じてかご入れの対象も切り替える。自前の価格（常に通常購入の価格）は紛らわしいので隠す。
+   */
+  function mountSubscription(root, slot) {
+    const priceBox = pick(document, SEL.priceBox);
+    AZR.health.check('item.subscriptionMount', priceBox, `${SEL.priceBox.join(', ')} が無い（定期購入の選択欄の置き場）`);
+    if (!priceBox) return;
+    slot.prepend(priceBox);
+    root.querySelector('.azr-buybox').classList.add('azr-has-subscription');
+    document.documentElement.dataset.azrSubscription = 'mounted'; // 検証用の目印
+    // 描かれて、選べる部品（ラジオ・ボタン・プルダウン）があり、見えていること
+    AZR.health.expect('item.subscriptionSelect', () => {
+      const ui = priceBox.querySelector('[irc="ItemPriceNormalSubscription"]');
+      const control = ui?.querySelector('input[type="radio"], [role="radio"], [role="tab"], button, select');
+      return Boolean(control && control.getClientRects().length > 0);
+    }, { detail: '定期購入の切り替え（ItemPriceNormalSubscription）が描かれない・選べない' });
   }
 
   AZR.register('item', 'item-simplify', async () => {
@@ -593,7 +617,7 @@
       document.querySelector('.azr-header > .azr-brand')?.remove();
       document.querySelector('.azr-header')?.classList.remove('azr-header');
       root.remove();
-    });
+    }, data.hasSubscription);
 
     // 画像の選り分けは数十枚を読むので、購入エリアを描くバンドルの取得と帯域を取り合わないよう後に回す
     AZR.domReady.then(() => moveDescriptionImages(root, gallery, candidates));

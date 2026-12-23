@@ -242,5 +242,14 @@
     return { appliedTotal, best, better, selected };
   }
 
-  AZR.coupons = { parseCoupon, discountFor, appliesToItem, itemPrice, pickBest, rank, normalizeCoupon, collect, sameCoupon, chooseSwitch };
+  /**
+   * 定期購入のある商品か。楽天のバンドルと同じく、空のオブジェクトは「無い」とみなす。
+   * purchaseInfo は #item-page-app-data の itemInfoSku.purchaseInfo。
+   */
+  function hasSubscriptionPurchase(purchaseInfo) {
+    const sub = purchaseInfo?.purchaseBySellType?.subscriptionPurchase;
+    return Boolean(sub) && typeof sub === 'object' && Object.keys(sub).length > 0;
+  }
+
+  AZR.coupons = { hasSubscriptionPurchase, parseCoupon, discountFor, appliesToItem, itemPrice, pickBest, rank, normalizeCoupon, collect, sameCoupon, chooseSwitch };
 })();

@@ -531,6 +531,11 @@ a.azr-coupon-link[data-azr-grab="failed"] .azr-coupon-get { color: #b12704; }
 }
 .azr-buybox-price { font-size: 22px; color: #b12704; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .azr-buybox-price .azr-price-was, .azr-buybox-price .azr-price-note { font-size: 12px; }
+/* 定期購入のある商品は、楽天本来の価格欄（通常／定期の切り替えと選んだ方の価格）を購入エリアの上に出す */
+.azr-buybox.azr-has-subscription > .azr-buybox-price { display: none; }
+.azr-buybox-slot #rakutenLimitedId_cart { margin: 0 0 12px; }
+.azr-buybox-slot #rakutenLimitedId_cart .riMb25 { margin-bottom: 0; }
+.azr-buybox-slot #rakutenLimitedId_cart meta { display: none; }
 .azr-buybox-points { color: #bf0000; font-size: 12px; margin-top: 2px; }
 .azr-buybox-slot { margin-top: 12px; }
 .azr-buybox-loading { color: #565959; font-size: 13px; padding: 8px 0; }

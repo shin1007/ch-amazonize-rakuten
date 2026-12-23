@@ -1,0 +1,42 @@
+/* 定期購入のある商品の判定。
+ * 購入エリアの外に描かれる「通常購入／定期購入」の選択欄を移設するかどうかは、これで決まる。
+ * 形は実商品ページ（2026-12-23 取得）の itemInfoSku.purchaseInfo から。
+ *
+ *   node --test tests/
+ */
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { loadAZR } from './load.mjs';
+
+const AZR = loadAZR(['src/lib/settings.js', 'src/lib/i18n.js', 'src/lib/dom.js', 'src/lib/coupon-model.js']);
+const { hasSubscriptionPurchase } = AZR.coupons;
+
+test('定期購入のある実商品の形（基本価格・初回価格・割引率）を拾う', () => {
+  assert.equal(hasSubscriptionPurchase({
+    purchaseBySellType: {
+      normalPurchase: { price: { minPrice: 5300 } },
+      subscriptionPurchase: { firstPrice: { minPrice: 980 }, basePrice: { minPrice: 4690 }, discountRateRange: { lowest: 11, highest: 81 } }
+    }
+  }), true);
+  assert.equal(hasSubscriptionPurchase({
+    purchaseBySellType: { subscriptionPurchase: { basePrice: { minPrice: 7358 }, discountRateRange: { lowest: 20, highest: 20 } } }
+  }), true);
+});
+
+test('定期購入の無い商品（キーが無い・空）は拾わない', () => {
+  assert.equal(hasSubscriptionPurchase(undefined), false);
+  assert.equal(hasSubscriptionPurchase({}), false);
+  assert.equal(hasSubscriptionPurchase({ purchaseBySellType: { normalPurchase: {} } }), false);
+  assert.equal(hasSubscriptionPurchase({ purchaseBySellType: { subscriptionPurchase: {} } }), false);
+  assert.equal(hasSubscriptionPurchase({ purchaseBySellType: { subscriptionPurchase: null } }), false);
+});
+
+test('選択欄の置き場（#rakutenLimitedId_cart）を移設し、購入エリアの上に出す配線が入っている', () => {
+  const js = readFileSync(new URL('../src/content/item.js', import.meta.url), 'utf8');
+  const css = readFileSync(new URL('../src/styles/item.css', import.meta.url), 'utf8');
+  assert.match(js, /priceBox: \['#rakutenLimitedId_cart'\]/);
+  assert.match(js, /slot\.prepend\(priceBox\)/);
+  assert.match(js, /item\.subscriptionSelect/);
+  assert.match(css, /\.azr-has-subscription > \.azr-buybox-price \{ display: none; \}/);
+});
