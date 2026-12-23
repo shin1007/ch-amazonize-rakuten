@@ -40,3 +40,11 @@ test('選択欄の置き場（#rakutenLimitedId_cart）を移設し、購入エ�
   assert.match(js, /item\.subscriptionSelect/);
   assert.match(css, /\.azr-has-subscription > \.azr-buybox-price \{ display: none; \}/);
 });
+
+test('選択カードが半分幅にならないよう、#rakutenLimitedId_cart 内だけ表を auto・カードを全幅にする', () => {
+  const css = readFileSync(new URL('../src/styles/item.css', import.meta.url), 'utf8');
+  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart table \{ table-layout: auto; \}/);
+  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart \[role="button"\] \{ width: 100% !important; \}/);
+  // 全体の fixed は購入エリア側のために残す
+  assert.match(css, /\.azr-buybox-slot table \{ width: 100% !important; table-layout: fixed; \}/);
+});
