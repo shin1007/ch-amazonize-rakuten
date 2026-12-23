@@ -43,11 +43,10 @@ test('選択欄の置き場（#rakutenLimitedId_cart）を移設し、購入エ�
 
 test('選択カードが半分幅にならないよう、表である #rakutenLimitedId_cart 自身の幅を購入エリアに合わせる', () => {
   const css = readFileSync(new URL('../src/styles/item.css', import.meta.url), 'utf8');
-  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart \{ width: 100% !important; max-width: 100% !important; min-width: 0 !important; \}/);
-  // 効かなかった子孫セレクタ（表の内側）は使わない
+    // 効かなかった子孫セレクタ（表の内側）は使わない
   assert.doesNotMatch(css, /#rakutenLimitedId_cart table/);
   // 実測構造（TABLE > TBODY > TR > container > card）を全幅にする。ハッシュ付きクラスには依存しない
-  assert.match(css, /#rakutenLimitedId_cart \{ table-layout: auto !important; display: block !important; \}/);
+  assert.match(css, /#rakutenLimitedId_cart \{ width: 100% !important; max-width: 100% !important; min-width: 0 !important; table-layout: auto !important; display: block !important; \}/);
   assert.match(css, /#rakutenLimitedId_cart > tbody > tr,\n[^{]*#rakutenLimitedId_cart > tr \{ display: block !important; width: 100% !important; \}/);
   assert.match(css, /#rakutenLimitedId_cart > tbody > tr > \* > \* \{ display: block; width: 100% !important;/);
   assert.doesNotMatch(css, /container--|card--/);
