@@ -536,10 +536,9 @@ a.azr-coupon-link[data-azr-grab="failed"] .azr-coupon-get { color: #b12704; }
 .azr-buybox-slot #rakutenLimitedId_cart { margin: 0 0 12px; }
 .azr-buybox-slot #rakutenLimitedId_cart .riMb25 { margin-bottom: 0; }
 .azr-buybox-slot #rakutenLimitedId_cart meta { display: none; }
-/* 通常購入／定期購入の選択カード。cart 内の表を fixed にすると2列が等分され、カードの列が半分幅になる。
-   cart 内だけ auto に戻し、カード（button ロール）は列いっぱいに広げる。購入エリア側の表は fixed のまま。 */
-.azr-buybox-slot #rakutenLimitedId_cart table { table-layout: auto; }
-.azr-buybox-slot #rakutenLimitedId_cart [role="button"] { width: 100% !important; }
+/* 通常購入／定期購入の選択カード。#rakutenLimitedId_cart は表（TABLE）自身で、楽天が幅を610pxにしてくる
+   （カードは表の半分＝302px）。表自体を購入エリアの幅に合わせる。ID指定で楽天側の指定に勝つ。購入エリア側の表には触れない。 */
+.azr-buybox-slot #rakutenLimitedId_cart { width: 100% !important; max-width: 100% !important; min-width: 0 !important; }
 .azr-buybox-points { color: #bf0000; font-size: 12px; margin-top: 2px; }
 .azr-buybox-slot { margin-top: 12px; }
 .azr-buybox-loading { color: #565959; font-size: 13px; padding: 8px 0; }

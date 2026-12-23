@@ -41,10 +41,11 @@ test('選択欄の置き場（#rakutenLimitedId_cart）を移設し、購入エ�
   assert.match(css, /\.azr-has-subscription > \.azr-buybox-price \{ display: none; \}/);
 });
 
-test('選択カードが半分幅にならないよう、#rakutenLimitedId_cart 内だけ表を auto・カードを全幅にする', () => {
+test('選択カードが半分幅にならないよう、表である #rakutenLimitedId_cart 自身の幅を購入エリアに合わせる', () => {
   const css = readFileSync(new URL('../src/styles/item.css', import.meta.url), 'utf8');
-  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart table \{ table-layout: auto; \}/);
-  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart \[role="button"\] \{ width: 100% !important; \}/);
+  assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart \{ width: 100% !important; max-width: 100% !important; min-width: 0 !important; \}/);
+  // 効かなかった子孫セレクタ（表の内側）は使わない
+  assert.doesNotMatch(css, /#rakutenLimitedId_cart table/);
   // 全体の fixed は購入エリア側のために残す
   assert.match(css, /\.azr-buybox-slot table \{ width: 100% !important; table-layout: fixed; \}/);
 });
