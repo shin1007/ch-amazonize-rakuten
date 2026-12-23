@@ -25,6 +25,8 @@
     'item.appData': '楽天 商品ページ: 商品データのJSON（#item-page-app-data）を読めた',
     'item.titlePrice': '楽天 商品ページ: 商品名と価格を取れた（取れないと元のページのまま）',
     'item.buybox': '楽天 商品ページ: 購入エリアを移設できた',
+    'item.subscriptionMount': '楽天 商品ページ: 定期購入のある商品で、価格の表（通常／定期の切り替え）を移設できた',
+    'item.subscriptionSelect': '楽天 商品ページ: 定期購入のある商品で、通常購入／定期購入を選べる（見えている）',
     'item.video': '楽天 商品ページ: 動画プレーヤーを移設できた',
     'item.ratings': '楽天 商品ページ: 商品・ショップの評価を取れた',
     'rakuten.reviewPage': '楽天 レビューのページから評価を読めた',
