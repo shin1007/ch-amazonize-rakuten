@@ -80,6 +80,3 @@
 
 .azr-coupon-status { color: #565959; }
 
-.azr-applied ul { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
-.azr-applied li { display: flex; justify-content: space-between; gap: 10px; }
-.azr-applied strong { color: #b12704; }
