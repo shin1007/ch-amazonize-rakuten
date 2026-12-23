@@ -541,6 +541,37 @@ async function janThenModel(lookup, args) {
   return byModel.status === 'ok' ? byModel : r;
 }
 
+/** 検索語を決める。JAN → 型番 → 商品名の順（yahooPrice・rakutenPrice 共通）。 */
+function priceQuery({ title, jan, model }) {
+  const useJan = AZR.amazon.isJan(jan);
+  const useModel = !useJan && Boolean(model);
+  const query = useJan ? String(jan) : useModel ? String(model) : AZR.amazon.buildQuery(title);
+  return { useJan, useModel, query };
+}
+
+/**
+ * 商品名で引いて0件なら、先頭の3語で引き直す（Yahoo!も楽天も、語をすべて含む商品しか返さないため）。
+ * search は語の文字列を受け取り、{ items, error, searchUrl } を返す。
+ */
+const SHORT_WORDS = 3;
+async function searchWithShortRetry(search, query, byName) {
+  const res = await search(query);
+  if (res.error || !byName || res.items?.length || query.split(' ').length <= SHORT_WORDS) return res;
+  const short = await search(query.split(' ').slice(0, SHORT_WORDS).join(' '));
+  return short.error ? res : short;
+}
+
+/** 他の拡張部分から来る「価格を引いて」のメッセージを lookup につなぐ（yahooPrice・rakutenPrice 共通）。 */
+function relayPrice(type, lookup, failLabel) {
+  chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+    if (msg?.type !== type || !msg.title) return;
+    janThenModel(lookup, { title: String(msg.title), jan: msg.jan ? String(msg.jan) : '', model: msg.model ? String(msg.model) : '', hint: msg.hint ? String(msg.hint) : '' })
+      .then(sendResponse)
+      .catch((e) => { console.warn(failLabel, e); sendResponse({ status: 'error' }); });
+    return true;
+  });
+}
+
 async function amazonLookup(args) {
   return withAmazonLinks(await amazonLookupRaw(args));
 }
@@ -1611,22 +1642,15 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
  * 引き方も同じで、JAN → 型番 → 商品名の重なり。JANで引くと安い順に返るので、先頭が同じ商品の最安。
  */
 async function yahooPrice({ title, jan, model, hint = '' }) {
-    const useJan = AZR.amazon.isJan(jan);
-    const useModel = !useJan && Boolean(model);
-    const query = useJan ? String(jan) : useModel ? String(model) : AZR.amazon.buildQuery(title);
+    const { useJan, useModel, query } = priceQuery({ title, jan, model });
     if (!query) return { status: 'none', query: '', searchUrl: null };
-    let res = await ysSearch(useJan ? { jan: query } : { keyword: query });
-    if (res.error) return { status: 'error', query, searchUrl: res.searchUrl || null };
     /*
      * Yahoo!ショッピングは語をすべて含む商品しか返さないので、Amazon向けの長い検索語（8語まで）では
      * 何も当たらないことが多い（「スカルプD 薬用スカルプシャンプー 350ml 頭皮タイプ別3種 ニオイ かゆみ」は0件、
      * 先頭3語なら57件）。商品名で引いて0件なら、先頭の3語で引き直す。
      */
-    const SHORT_WORDS = 3;
-    if (!useJan && !useModel && !res.items?.length && query.split(' ').length > SHORT_WORDS) {
-        const short = await ysSearch({ keyword: query.split(' ').slice(0, SHORT_WORDS).join(' ') });
-        if (!short.error) res = short;
-    }
+    const res = await searchWithShortRetry((q) => ysSearch(useJan ? { jan: q } : { keyword: q }), query, !useJan && !useModel);
+    if (res.error) return { status: 'error', query, searchUrl: res.searchUrl || null };
     const searchUrl = res.searchUrl;
     const items = (res.items || []).filter((it) => it.itemPrice > 0).map((it) => ({
         title: it.itemName, price: it.itemPrice, url: it.affiliateUrl || it.itemUrl, image: it.imageUrl,
@@ -1648,13 +1672,7 @@ async function yahooPrice({ title, jan, model, hint = '' }) {
     return { status: 'ok', query, searchUrl, byJan: false, item: top };
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-    if (msg?.type !== 'azr:yahooPrice' || !msg.title) return;
-    janThenModel(yahooPrice, { title: String(msg.title), jan: msg.jan ? String(msg.jan) : '', model: msg.model ? String(msg.model) : '', hint: msg.hint ? String(msg.hint) : '' })
-        .then(sendResponse)
-        .catch((e) => { console.warn('[AZR] Yahoo!ショッピングの価格を取れない:', e); sendResponse({ status: 'error' }); });
-    return true;
-});
+relayPrice('azr:yahooPrice', yahooPrice, '[AZR] Yahoo!ショッピングの価格を取れない:');
 
 /**
  * Yahoo!ショッピングの商品ページ用: 楽天での価格。返す形は amazonPrice・yahooPrice と同じ（item-amazon.js がそのまま描く）。
@@ -1663,18 +1681,11 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
  * Amazonと違い、価格は覚えておかない（中継Workerが1時間キャッシュしている）。
  */
 async function rakutenPrice({ title, jan, model, hint = '' }) {
-    const useJan = AZR.amazon.isJan(jan);
-    const useModel = !useJan && Boolean(model);
-    const query = useJan ? String(jan) : useModel ? String(model) : AZR.amazon.buildQuery(title);
+    const { useJan, useModel, query } = priceQuery({ title, jan, model });
     if (!query) return { status: 'none', query: '', searchUrl: null };
-    let res = await rlSearch(query);
+    // 楽天も語をすべて含む商品しか返さない。商品名で引いて0件なら、先頭の3語で引き直す
+    const res = await searchWithShortRetry(rlSearch, query, !useJan && !useModel);
     if (res.error) return { status: 'error', query, searchUrl: res.searchUrl || null };
-    // 楽天も語をすべて含む商品しか返さない。商品名で引いて0件なら、先頭の3語で引き直す（yahooPrice と同じ）
-    const SHORT_WORDS = 3;
-    if (!useJan && !useModel && !res.items?.length && query.split(' ').length > SHORT_WORDS) {
-        const short = await rlSearch(query.split(' ').slice(0, SHORT_WORDS).join(' '));
-        if (!short.error) res = short;
-    }
     const searchUrl = res.searchUrl;
     const items = (res.items || []).filter((it) => it.itemPrice > 0).map((it) => ({
         title: it.itemName, price: it.itemPrice, url: it.affiliateUrl || it.itemUrl, image: it.imageUrl,
@@ -1708,13 +1719,7 @@ async function rakutenPrice({ title, jan, model, hint = '' }) {
     return { status: 'ok', query, searchUrl, byJan: false, byModel: exact.includes(top), item: strip(top) };
 }
 
-chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
-    if (msg?.type !== 'azr:rakutenPrice' || !msg.title) return;
-    janThenModel(rakutenPrice, { title: String(msg.title), jan: msg.jan ? String(msg.jan) : '', model: msg.model ? String(msg.model) : '', hint: msg.hint ? String(msg.hint) : '' })
-        .then(sendResponse)
-        .catch((e) => { console.warn('[AZR] 楽天の価格を取れない:', e); sendResponse({ status: 'error' }); });
-    return true;
-});
+relayPrice('azr:rakutenPrice', rakutenPrice, '[AZR] 楽天の価格を取れない:');
 
 // 閉店・休止店舗の判定。改装中の店舗はトップ https://www.rakuten.co.jp/<店舗>/ が kaiso.html へリダイレクトされる
 // （商品ページより応答が速いのでトップを見る）。結果は24時間キャッシュ
