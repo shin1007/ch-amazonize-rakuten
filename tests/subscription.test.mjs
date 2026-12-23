@@ -46,6 +46,13 @@ test('選択カードが半分幅にならないよう、表である #rakutenLi
   assert.match(css, /\.azr-buybox-slot #rakutenLimitedId_cart \{ width: 100% !important; max-width: 100% !important; min-width: 0 !important; \}/);
   // 効かなかった子孫セレクタ（表の内側）は使わない
   assert.doesNotMatch(css, /#rakutenLimitedId_cart table/);
+  // 実測構造（TABLE > TBODY > TR > container > card）を全幅にする。ハッシュ付きクラスには依存しない
+  assert.match(css, /#rakutenLimitedId_cart \{ table-layout: auto !important; display: block !important; \}/);
+  assert.match(css, /#rakutenLimitedId_cart > tbody > tr,\n[^{]*#rakutenLimitedId_cart > tr \{ display: block !important; width: 100% !important; \}/);
+  assert.match(css, /#rakutenLimitedId_cart > tbody > tr > \* > \* \{ display: block; width: 100% !important;/);
+  assert.doesNotMatch(css, /container--|card--/);
+  // aroundCart など購入エリア側には波及させない（すべて #rakutenLimitedId_cart 配下に限定）
+  assert.doesNotMatch(css, /^\.azr-buybox-slot > tbody/m);
   // 全体の fixed は購入エリア側のために残す
   assert.match(css, /\.azr-buybox-slot table \{ width: 100% !important; table-layout: fixed; \}/);
 });
